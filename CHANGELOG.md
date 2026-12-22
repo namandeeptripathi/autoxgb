@@ -130,6 +130,9 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- Reject unsupported `AUTOXGB_STORAGE_TYPE` values instead of silently falling
+  back to local storage, and ignore surrounding whitespace and case differences
+  (#457).
 - **`fit_temporal(use_walk_forward=True)` now runs the walk-forward folds** (#50).
   It built a `WalkForwardValidator` and never ran it, so forecasts carried no
   out-of-sample metrics. Each fold now refits a fresh forecaster on past rows
